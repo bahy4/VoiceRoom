@@ -1,0 +1,61 @@
+{
+  "name": "voiceroom",
+  "version": "0.1.12",
+  "private": true,
+  "description": "Голосовые P2P-комнаты для друзей",
+  "author": "VoiceRoom",
+  "repository": { "type": "git", "url": "git+https://github.com/bahy4/VoiceRoom.git" },
+  "main": "electron/main.cjs",
+  "type": "module",
+  "packageManager": "pnpm@11.25.0",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "dev": "pnpm run build && electron .",
+    "start": "electron .",
+    "setup:electron": "install-electron",
+    "smoke": "node scripts/smoke.mjs",
+    "sign:update": "node scripts/sign-update.cjs",
+    "typecheck": "tsc --noEmit",
+    "build:ptt": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/build-ptt.ps1",
+    "build": "pnpm run typecheck && pnpm run build:ptt && vite build",
+    "dist": "pnpm run build && node scripts/build-release.cjs && electron-builder --win portable --x64",
+    "dist:setup": "pnpm run build && node scripts/build-release.cjs",
+    "dist:dir": "pnpm run build && electron-builder --win --dir --x64"
+  },
+  "devDependencies": {
+    "@trystero-p2p/torrent": "0.27.0",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.4.0",
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "trystero": "0.27.0",
+    "typescript": "7.1.2",
+    "vite": "8.4.5"
+  },
+  "build": {
+    "appId": "local.voiceroom.desktop",
+    "productName": "VoiceRoom",
+    "electronDist": "node_modules/electron/dist",
+    "directories": { "output": "release" },
+    "files": ["dist/**/*", "electron/*.cjs", "electron/activation-keys.json", "package.json"],
+    "extraResources": [{ "from": "electron/PttKey.exe", "to": "PttKey.exe" }],
+    "win": {
+      "target": ["nsis", "portable"],
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "artifactName": "VoiceRoom-${version}-Setup.${ext}",
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "deleteAppDataOnUninstall": false,
+      "language": "1049"
+    },
+    "portable": {
+      "artifactName": "VoiceRoom-${version}-Portable.${ext}"
+    }
+  }
+}

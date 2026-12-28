@@ -1,0 +1,1 @@
+module.exports = "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAZGMOuCXG0opFAoNHfJg5VCb2XSrI0EYXERnNFbBO6mQ=\n-----END PUBLIC KEY-----\n";
